@@ -1,0 +1,24 @@
+fn fibarr() -> [u32;20]{														//Funktionsdeklaration
+	let mut fibunacciarray = [0_u32;20];										//Erzeuge ein veränderliches Array mit 20 Positionen, alle Wert 0 Format u32
+	fibunacciarray[1]=1;														//Setze die zweite Position auf 1
+		fn arrayfiller (mut arraytofill:[u32;20],index:usize)->[u32;20]{		//Hilfsfunktion zum Array befüllen
+			if index <=19 {														//Solange der index das Array nicht verlässt
+				arraytofill[index]=arraytofill[index-1]+arraytofill[index-2];	//fülle die Indexposition mit der Summe beider Vorgänger
+				arrayfiller (arraytofill,index+1)								//rekursiver Aufruf mit index+1
+			}
+			else{																//wenn der Index das Array verlässt
+			arraytofill															//gib das ausgefüllte Array zurück
+			}
+		}	
+	arrayfiller(fibunacciarray,2)												//Starte die Hilfsfunktion an Index 2 (index0=0,index1=1)
+}
+fn fibuprinter (arraytoprint:[u32;20],i:usize)->(){								//Hilfsfunktion zum Ausgeben der Arraypositionen
+    if i<=19{																	//Solange der index das Array nicht verlässt
+        println!("{}",arraytoprint[i]);											//Gib den Wert des Arrays an der Indexposition aus
+        fibuprinter (arraytoprint,i+1)											//rekursiver Aufruf mit index+1
+    }
+}
+
+fn main () {
+    fibuprinter (fibarr(),0);													//Aufruf Hilfsfunktion zur Ausgabe mir fibarr in Parametern
+}
