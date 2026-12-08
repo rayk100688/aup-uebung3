@@ -1,0 +1,23 @@
+fn spiegelarray(originalarray:[i32;10]) -> [i32;10]{														//Funktionsdeklaration
+	fn tauscher(mut tauscharray1:[i32;10],tauscharray2:[i32;10],index1:usize,index2:usize)->[i32;10]{		//Hilfsfunktion mit einer Kopie des Arrays und 2 Indizes
+		if index1 <9{																						//Solange der Index 1 die letzte Position noch nicht erreicht hat
+			tauscharray1[index1]=tauscharray2[index2];														//ziehe die Zahl aus der Kopie2 Index2 an Kopie 1 Index 1
+			tauscher(tauscharray1,tauscharray2,index1+1,index2-1)											//Rekursiver aufruf: Hochzählen Index 1 | Runterzählen Index 2
+		}																									//Achtung, Index 2 darf nicht negativ werden, also letzter Tausch in else
+		else{
+		    tauscharray1[index1]=tauscharray2[index2];														//Letzter Tausch (Index2=0, jetzt noch eine Rekursion würde Panic verursachen!)
+			tauscharray1																					//Rückgabe gespiegeltes Array
+		}
+	}
+	tauscher(originalarray,originalarray,0,9)																//Aufruf der Hilfsfunktion mit Arraykopien, Minimalindex und Maximalindex
+}
+fn fibuprinter (arraytoprint:[i32;10],i:usize)->(){								//Hilfsfunktion zum Ausgeben der Arraypositionen
+    if i<=9{																	//Solange der index das Array nicht verlässt
+        println!("{}",arraytoprint[i]);											//Gib den Wert des Arrays an der Indexposition aus
+        fibuprinter (arraytoprint,i+1)											//rekursiver Aufruf mit index+1
+    }
+}
+fn main () {
+    fibuprinter (spiegelarray([0,1,2,3,4,5,6,7,8,9]),0);													//Aufruf Hilfsfunktion zur Ausgabe mir spiegelarray in Parametern
+	fibuprinter (spiegelarray(spiegelarray([0,1,2,3,4,5,6,7,8,9])),0);										//Doppelte Spiegelung ergibt wieder das Original
+}
