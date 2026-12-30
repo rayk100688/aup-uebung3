@@ -1,0 +1,76 @@
+fn show_mat (matrix:[[u32;10];5],zeile:usize,spalte:usize) {    //Funktionsdeklaration
+	if spalte >= 5 {return;}    //beendet die Funktion bevor in Rekursion der Index überläuft
+	if spalte < 10 {    //Abfrage Spaltenindex im Array (innen)?
+	    print! ("{:02} ",matrix[zeile][spalte]);    //Ausgabe der Indexposition ohne Zeilenumbruch
+		show_mat (matrix,zeile,spalte+1)    //rekursiver Aufruf mit nächstem Spaltenindex 
+	}
+	else if zeile < 5 {    //Abfrage Zeilenindex im Array (aussen)?
+	    println!("");    //Zeilenumbruch
+		show_mat (matrix, zeile+1, 0)    //rekursiver Aufruf mit nächstem Zeilenindex und reset Spaltenindex
+	}
+}
+fn transponiere_mat (matrix:[[u32;10];5],zeile:usize,spalte:usize){
+    if spalte >= 10 {return;}    //beendet die Funktion bevor in Rekursion der Index überläuft
+	if zeile < 5 {    //Abfrage Zeilenindex im Array (aussen)?
+	    print! ("{:02} ",matrix[zeile][spalte]);    //Ausgabe der Indexposition ohne Zeilenumbruch
+		transponiere_mat (matrix,zeile+1,spalte)    //rekursiver Aufruf mit nächstem Zeilenindex 
+	}
+	else if spalte < 10 {    //Abfrage Spaltenindex im Array (innen)?
+	    println!("");    //Zeilenumbruch
+		transponiere_mat (matrix, 0, spalte+1)    //rekursiver Aufruf mit nächstem Spaltenindex und reset Zeilenindex
+	}	
+}
+fn multipliziere_mat (matrix1:[[u32;3];3],matrix2:[[u32;3];3]){
+	print!("{:03} ", matrix1[0][0]*matrix2[0][0]
+					+matrix1[0][1]*matrix2[1][0]
+					+matrix1[0][2]*matrix2[2][0]);
+	print!("{:03} ", matrix1[0][0]*matrix2[0][1]
+					+matrix1[0][1]*matrix2[1][1]
+					+matrix1[0][2]*matrix2[2][1]);
+	print!("{:03} ", matrix1[0][0]*matrix2[0][2]
+					+matrix1[0][1]*matrix2[1][2]
+					+matrix1[0][2]*matrix2[2][2]);
+	println!("");
+	print!("{:03} ", matrix1[1][0]*matrix2[0][0]
+					+matrix1[1][1]*matrix2[1][0]
+					+matrix1[1][2]*matrix2[2][0]);
+	print!("{:03} ", matrix1[1][0]*matrix2[0][1]
+					+matrix1[1][1]*matrix2[1][1]
+					+matrix1[1][2]*matrix2[2][1]);
+	print!("{:03} ", matrix1[1][0]*matrix2[0][2]
+					+matrix1[1][1]*matrix2[1][2]
+					+matrix1[1][2]*matrix2[2][2]);
+	println!("");
+	print!("{:03} ", matrix1[2][0]*matrix2[0][0]
+					+matrix1[2][1]*matrix2[1][0]
+					+matrix1[2][2]*matrix2[2][0]);
+	print!("{:03} ", matrix1[2][0]*matrix2[0][1]
+					+matrix1[2][1]*matrix2[1][1]
+					+matrix1[2][2]*matrix2[2][1]);
+	print!("{:03} ", matrix1[2][0]*matrix2[0][2]
+					+matrix1[2][1]*matrix2[1][2]
+					+matrix1[2][2]*matrix2[2][2]);
+}
+fn main () {
+	show_mat([[0,1,2,3,4,5,6,7,8,9],
+	          [10,11,12,13,14,15,16,17,18,19],
+	          [20,21,22,23,24,25,26,27,28,29],
+	          [30,31,32,33,34,35,36,37,38,39],
+	          [40,41,42,43,44,45,46,47,48,49],
+	         ],0,0);
+	transponiere_mat([[0,1,2,3,4,5,6,7,8,9],
+	          [10,11,12,13,14,15,16,17,18,19],
+	          [20,21,22,23,24,25,26,27,28,29],
+	          [30,31,32,33,34,35,36,37,38,39],
+	          [40,41,42,43,44,45,46,47,48,49],
+	         ],0,0);
+			 multipliziere_mat([
+			 [0,1,2],
+			 [3,4,5],
+			 [6,7,8]
+			 ],[
+			 [0,1,2],
+			 [3,4,5],
+			 [6,7,8]
+			 ]);
+}
